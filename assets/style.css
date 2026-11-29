@@ -176,6 +176,7 @@ html { scroll-behavior: smooth; }
 .destinasi-badge,
 .paket-badge,
 .contact-badge,
+.why-choose-badge,
 .testimoni-badge {
     display: inline-flex;
     align-items: center;
@@ -199,6 +200,7 @@ html { scroll-behavior: smooth; }
 .destinasi-badge:hover,
 .paket-badge:hover,
 .contact-badge:hover,
+.why-choose-badge:hover,
 .testimoni-badge:hover {
     transform: translateY(-2px);
     box-shadow:
@@ -224,6 +226,7 @@ html { scroll-behavior: smooth; }
 .destinasi-badge i,
 .paket-badge i,
 .contact-badge i,
+.why-choose-badge i,
 .testimoni-badge i {
     display: inline-grid;
     width: 22px;
@@ -852,6 +855,187 @@ html { scroll-behavior: smooth; }
     }
     }
 
+/* ---------- Section alasan memilih Jelajah Nusa ---------- */
+.why-choose {
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 56px auto;
+}
+
+.why-choose-inner {
+    padding: clamp(36px, 6vw, 72px) clamp(20px, 5vw, 56px);
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 95% 5%, rgba(246, 185, 59, 0.2), transparent 28%),
+        linear-gradient(145deg, var(--color-dark), #1D565A);
+    color: #fff;
+}
+
+.why-choose-heading {
+    max-width: 760px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.why-choose-badge {
+    margin-bottom: 18px;
+}
+
+.why-choose-title {
+    margin-bottom: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(30px, 4.2vw, 48px);
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+.why-choose-title span {
+    color: #7FE3D6;
+}
+
+.why-choose-description {
+    max-width: 64ch;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.why-choose-card {
+    min-width: 0;
+    padding: 22px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--color-dark);
+}
+
+.why-choose-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(56, 163, 165, 0.14);
+    color: var(--color-primary-hover);
+    font-size: 18px;
+}
+
+.why-choose-card h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.why-choose-card p {
+    margin: 0;
+    color: #52666A;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.why-choose-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    margin-top: 30px;
+}
+
+.why-choose-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: #4f3b12;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.why-choose-button:hover {
+    transform: translateY(-2px);
+    background: #ffd064;
+    color: #4f3b12;
+}
+
+.why-choose-button:focus-visible,
+.why-choose-actions p a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.why-choose-actions p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+}
+
+.why-choose-actions p a {
+    color: #fff;
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .why-choose-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .why-choose {
+        width: calc(100% - 24px);
+        margin: 32px auto;
+    }
+
+    .why-choose-inner {
+        padding: 34px 18px;
+        border-radius: 22px;
+    }
+
+    .why-choose-heading {
+        margin-bottom: 24px;
+    }
+
+    .why-choose-description {
+        font-size: 14px;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .why-choose-card {
+        padding: 18px;
+    }
+
+    .why-choose-actions {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .why-choose-button {
+        width: 100%;
+    }
+}
+
 /* ---------- Section Destinasi dan kartu destinasi ---------- */
 .destinations {
     padding: 1px 24px;
@@ -863,9 +1047,77 @@ html { scroll-behavior: smooth; }
     padding: 56px 24px 16px;
 }
 
+.destinasi-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.destinasi-header > div:first-child {
+    min-width: 0;
+}
+
+.destinasi-header .destinasi-desc {
+    margin-bottom: 0;
+}
+
+.destination-nav {
+    padding-bottom: 0;
+}
+
+.destination-track {
+    display: flex;
+    gap: 22px;
+    padding: 6px 4px 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.destination-track::-webkit-scrollbar {
+    display: none;
+}
+
+.destination-track:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.destination-slide {
+    display: flex;
+    flex: 0 0 min(320px, 86%);
+    scroll-snap-align: start;
+}
+
+.destination-slide .destination-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+.destination-slide .destination-card-content {
+    flex: 1;
+}
+
+.destination-slide .destination-card-button {
+    margin-top: auto;
+}
+
 .testimoni + .destinations .destinasi {
     margin-top: 0;
     padding-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .destinasi-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
 }
 
 .destinasi-title {
@@ -1009,6 +1261,26 @@ html { scroll-behavior: smooth; }
         margin: 24px auto 12px;
         padding: 32px 8px 12px;
     }
+
+    .destinasi-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .destination-nav {
+        padding-bottom: 0;
+    }
+
+    .destination-track {
+        gap: 14px;
+        padding: 6px 2px 22px;
+    }
+
+    .destination-slide {
+        flex-basis: min(320px, 88%);
+    }
 }
 
 .destination-card-subtitle span {
@@ -1056,6 +1328,13 @@ html { scroll-behavior: smooth; }
     color: #43595A;
     font-size: 15px;
     --bs-table-bg: transparent;
+}
+
+.package-estimate-note {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 /* Caption sebagai banner */
@@ -1402,6 +1681,11 @@ html { scroll-behavior: smooth; }
 .form-group textarea {
     min-height: 120px;
     resize: vertical;
+}
+
+.contact-invoice-table td:last-child {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .btn-kirim {

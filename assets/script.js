@@ -93,7 +93,10 @@ const dataPaket = {
     "Bali Escape": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2450000 },
     "Bromo Sunrise Trip": { durasi: "2 Hari 1 Malam", malam: 1, harga: 1350000 },
     "Raja Ampat Discovery": { durasi: "4 Hari 3 Malam", malam: 3, harga: 5750000 },
-    "Labuan Bajo Explorer": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3950000 }
+    "Labuan Bajo Explorer": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3950000 },
+    "Lombok Island Escape": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3250000, estimasi: true },
+    "Yogyakarta Heritage": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2250000, estimasi: true },
+    "Danau Toba Cultural Journey": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2750000, estimasi: true }
 };
 
 // ---------- Formatter harga dan tanggal untuk invoice ----------
@@ -164,8 +167,9 @@ formBooking.addEventListener("submit", (event) => {
     document.getElementById("outBerangkat").textContent = formatTanggal(tglBerangkat);
     document.getElementById("outDurasi").textContent = detail.durasi;
     document.getElementById("outPeserta").textContent = `${jumlah} orang`;
-    document.getElementById("outHarga").textContent = formatRupiah(detail.harga);
-    document.getElementById("outTotal").textContent = formatRupiah(total);
+    const labelEstimasi = detail.estimasi ? " (estimasi)" : "";
+    document.getElementById("outHarga").textContent = `${formatRupiah(detail.harga)}${labelEstimasi}`;
+    document.getElementById("outTotal").textContent = `${formatRupiah(total)}${labelEstimasi}`;
 
     bagianForm.classList.add("d-none");
     bagianInvoice.classList.remove("d-none");
@@ -184,18 +188,80 @@ tombolKembali.addEventListener("click", () => {
     inputNama.focus({ preventScroll: true });
 });
 
-// ---------- Testimoni: geser kartu dengan tombol panah ----------
-(function () {
-    const track = document.getElementById("testimoniTrack");
-    const prev = document.getElementById("testimoniPrev");
-    const next = document.getElementById("testimoniNext");
-    if (!track || !prev || !next) return;
+// ---------- Form kontak: validasi data dan tampilkan ringkasan pesan ----------
+const contactForm = document.getElementById("contactForm");
+const contactFormContent = document.getElementById("contactFormContent");
+const contactInvoice = document.getElementById("contactInvoice");
+const contactSendAgain = document.getElementById("contactSendAgain");
+const contactError = document.getElementById("contactError");
+const contactName = document.getElementById("contact-name");
+const contactEmail = document.getElementById("contact-email");
+const contactSubject = document.getElementById("contact-subject");
+const contactMessage = document.getElementById("contact-message");
 
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const nama = contactName.value.trim();
+    const email = contactEmail.value.trim();
+    const subjek = contactSubject.value.trim();
+    const pesan = contactMessage.value.trim();
+    const daftarError = [];
+
+    if (nama === "") {
+        daftarError.push("Nama lengkap wajib diisi.");
+    }
+
+    if (email === "") {
+        daftarError.push("Email wajib diisi.");
+    } else if (contactEmail.validity.typeMismatch) {
+        daftarError.push("Masukkan alamat email yang valid.");
+    }
+
+    if (subjek === "") {
+        daftarError.push("Subjek wajib diisi.");
+    }
+
+    if (pesan === "") {
+        daftarError.push("Pesan wajib diisi.");
+    }
+
+    if (daftarError.length > 0) {
+        contactError.innerHTML = daftarError.join("<br>");
+        contactError.classList.remove("d-none");
+        return;
+    }
+
+    contactError.textContent = "";
+    contactError.classList.add("d-none");
+    document.getElementById("contactInvoiceName").textContent = nama;
+    document.getElementById("contactInvoiceEmail").textContent = email;
+    document.getElementById("contactInvoiceSubject").textContent = subjek;
+    document.getElementById("contactInvoiceMessage").textContent = pesan;
+
+    contactFormContent.classList.add("d-none");
+    contactInvoice.classList.remove("d-none");
+    document.getElementById("contactInvoiceTitle").focus({ preventScroll: true });
+});
+
+contactSendAgain.addEventListener("click", () => {
+    contactForm.reset();
+    contactError.textContent = "";
+    contactError.classList.add("d-none");
+    contactInvoice.classList.add("d-none");
+    contactFormContent.classList.remove("d-none");
+    document.getElementById("contact-name").focus({ preventScroll: true });
+});
+
+// ---------- Carousel horizontal: testimoni dan destinasi ----------
+function pasangCarousel(track, prev, next, selectorCard) {
+    if (!track || !prev || !next) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function stepWidth() {
-        const card = track.querySelector(".testimoni-card");
-        return card ? card.offsetWidth + 22 : 300;
+        const card = track.querySelector(selectorCard);
+        const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        return card ? card.offsetWidth + gap : 300;
     }
 
     function updateArrows() {
@@ -212,4 +278,17 @@ tombolKembali.addEventListener("click", () => {
     track.addEventListener("scroll", updateArrows, { passive: true });
     window.addEventListener("resize", updateArrows);
     updateArrows();
-})();
+}
+
+pasangCarousel(
+    document.getElementById("testimoniTrack"),
+    document.getElementById("testimoniPrev"),
+    document.getElementById("testimoniNext"),
+    ".testimoni-card"
+);
+pasangCarousel(
+    document.getElementById("destinationTrack"),
+    document.getElementById("destinationPrev"),
+    document.getElementById("destinationNext"),
+    ".destination-slide"
+);
