@@ -94,9 +94,9 @@ const dataPaket = {
     "Bromo Sunrise Trip": { durasi: "2 Hari 1 Malam", malam: 1, harga: 1350000 },
     "Raja Ampat Discovery": { durasi: "4 Hari 3 Malam", malam: 3, harga: 5750000 },
     "Labuan Bajo Explorer": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3950000 },
-    "Lombok Island Escape": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3250000, estimasi: true },
-    "Yogyakarta Heritage": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2250000, estimasi: true },
-    "Danau Toba Cultural Journey": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2750000, estimasi: true }
+    "Lombok Island Escape": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3250000 },
+    "Yogyakarta Heritage": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2250000 },
+    "Danau Toba Cultural Journey": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2750000 }
 };
 
 // ---------- Formatter harga dan tanggal untuk invoice ----------
@@ -167,9 +167,8 @@ formBooking.addEventListener("submit", (event) => {
     document.getElementById("outBerangkat").textContent = formatTanggal(tglBerangkat);
     document.getElementById("outDurasi").textContent = detail.durasi;
     document.getElementById("outPeserta").textContent = `${jumlah} orang`;
-    const labelEstimasi = detail.estimasi ? " (estimasi)" : "";
-    document.getElementById("outHarga").textContent = `${formatRupiah(detail.harga)}${labelEstimasi}`;
-    document.getElementById("outTotal").textContent = `${formatRupiah(total)}${labelEstimasi}`;
+    document.getElementById("outHarga").textContent = formatRupiah(detail.harga);
+    document.getElementById("outTotal").textContent = formatRupiah(total);
 
     bagianForm.classList.add("d-none");
     bagianInvoice.classList.remove("d-none");
