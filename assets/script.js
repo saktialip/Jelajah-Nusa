@@ -88,15 +88,14 @@ const inputBerangkat = document.getElementById("berangkat");
 const bookingModalBody = document.querySelector("#bookingModal .modal-body");
 const tombolKembali = document.getElementById("tombolKembali");
 
-// ---------- Data paket: sesuaikan harga/durasi dengan tabel dan pilihan paket di HTML ----------
+// ---------- Data paket untuk pilihan dan perhitungan booking ----------
 const dataPaket = {
     "Bali Escape": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2450000 },
     "Bromo Sunrise Trip": { durasi: "2 Hari 1 Malam", malam: 1, harga: 1350000 },
     "Raja Ampat Discovery": { durasi: "4 Hari 3 Malam", malam: 3, harga: 5750000 },
     "Labuan Bajo Explorer": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3950000 },
     "Lombok Island Escape": { durasi: "3 Hari 2 Malam", malam: 2, harga: 3250000 },
-    "Yogyakarta Heritage": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2250000 },
-    "Danau Toba Cultural Journey": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2750000 }
+    "Yogyakarta Heritage": { durasi: "3 Hari 2 Malam", malam: 2, harga: 2250000 }
 };
 
 // ---------- Formatter harga dan tanggal untuk invoice ----------
@@ -213,7 +212,7 @@ contactForm.addEventListener("submit", (event) => {
 
     if (email === "") {
         daftarError.push("Email wajib diisi.");
-    } else if (contactEmail.validity.typeMismatch) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         daftarError.push("Masukkan alamat email yang valid.");
     }
 
@@ -291,3 +290,23 @@ pasangCarousel(
     document.getElementById("destinationNext"),
     ".destination-slide"
 );
+
+// ---------- Menu HP: tutup otomatis setelah link diklik ----------
+const navbarCollapse = document.getElementById("navbarNav");
+document.querySelectorAll("#navbarNav a").forEach((link) => {
+    link.addEventListener("click", () => {
+        if (navbarCollapse.classList.contains("show")) {
+            bootstrap.Collapse.getOrCreateInstance(navbarCollapse).hide();
+        }
+    });
+});
+
+// ---------- Tombol "Pesan paket" pada card: buka booking dengan paket terpilih ----------
+document.querySelectorAll(".package-card-button").forEach((button) => {
+    button.addEventListener("click", () => {
+        if (!bagianInvoice.classList.contains("d-none")) {
+            tombolKembali.click();
+        }
+        inputPaket.value = button.dataset.paket;
+    });
+});

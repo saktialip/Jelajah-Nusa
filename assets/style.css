@@ -1297,11 +1297,13 @@ html { scroll-behavior: smooth; }
 
 /* Header */
 .paket-header {
-    margin-bottom: 30px;
+    max-width: 1240px;
+    margin: 0 auto 34px;
+    text-align: left;
 }
 
 .paket-title {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     color: var(--color-dark);
     font-size: clamp(34px, 4.4vw, 56px);
     font-weight: 800;
@@ -1314,93 +1316,132 @@ html { scroll-behavior: smooth; }
     color: #258789;
 }
 
-/* Kartu tabel */
-.packages .table-responsive {
-    overflow-x: auto;
-    border: 1px solid rgba(18, 52, 59, 0.1);
-    border-radius: 24px;
-    background-color: #fff;
-    box-shadow: 0 18px 40px rgba(18, 52, 59, 0.14);
-}
-
-.packages .table {
-    margin-bottom: 0;
+.paket-desc {
+    max-width: 54ch;
+    margin: 0;
     color: #43595A;
-    font-size: 15px;
-    --bs-table-bg: transparent;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.package-estimate-note {
+/* Package cards */
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.package-card {
+    overflow: hidden;
+    border: 1px solid rgba(18, 52, 59, 0.1);
+    border-radius: 18px;
+    background-color: #fff;
+    box-shadow: 0 8px 24px rgba(18, 52, 59, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(18, 52, 59, 0.13);
+}
+
+.package-card-image {
     display: block;
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 500;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
 }
 
-/* Caption sebagai banner */
-.packages caption {
-    padding: 16px 20px;
-    background-color: rgba(56, 163, 165, 0.18);
+.package-card-body {
+    padding: 18px;
+}
+
+.package-card-title {
+    margin: 0 0 6px;
     color: var(--color-dark);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
 }
 
-/* Header tabel */
-.packages thead th {
-    padding: 16px;
-    border-bottom: 3px solid var(--color-accent);
-    background-color: var(--color-dark);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+.package-card-destination {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    min-height: 38px;
+    margin: 0;
+    color: #647779;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.package-card-destination i {
+    margin-top: 3px;
+    color: var(--color-primary-hover);
+}
+
+.package-card-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    padding: 12px 0;
+    border-top: 1px solid rgba(18, 52, 59, 0.1);
+    border-bottom: 1px solid rgba(18, 52, 59, 0.1);
+}
+
+.package-card-duration {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: #43595A;
+    font-size: 13px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
-/* Baris */
-.packages tbody th,
-.packages tbody td {
-    padding: 18px 16px;
-    vertical-align: middle;
-    border-bottom: 1px solid rgba(18, 52, 59, 0.07);
-}
-
-.packages tbody tr:last-child > * {
-    border-bottom: 0;
-}
-
-.packages tbody th {
+.package-card-duration i {
     color: var(--color-primary-hover);
-    font-weight: 800;
 }
 
-/* Nama paket */
-.packages tbody td:nth-child(2) {
-    color: var(--color-dark);
+.package-card-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    margin: 0;
+}
+
+.package-card-price span {
+    color: #647779;
+    font-size: 11px;
+}
+
+.package-card-price strong {
+    color: var(--color-primary-hover);
     font-size: 16px;
     font-weight: 800;
     white-space: nowrap;
 }
 
-/* Durasi */
-.packages tbody td:nth-child(3) {
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* Harga */
-.packages tbody td:nth-child(4) {
-    color: var(--color-primary-hover);
-    font-size: 17px;
+.package-card-facilities > span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--color-dark);
+    font-size: 11px;
     font-weight: 800;
-    white-space: nowrap;
-}
+    letter-spacing: 0;
+    }
 
-.packages .table-hover > tbody > tr:hover > * {
-    --bs-table-bg-state: rgba(56, 163, 165, 0.09);
+.package-card-facilities p {
+    margin: 0;
+    color: #526668;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 /* Tombol */
@@ -1447,79 +1488,31 @@ html { scroll-behavior: smooth; }
     outline-offset: 3px;
 }
 
-/* ---------- Penyesuaian mobile: tabel paket ---------- */
+/* ---------- Penyesuaian responsif: kartu paket ---------- */
+@media (max-width: 900px) {
+    .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
 @media (max-width: 576px) {
     .packages {
         margin: 24px auto 12px;
         padding: 32px 12px 12px;
     }
 
-    .packages .table-responsive {
-        overflow-x: hidden;
+    .package-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
     }
 
-    .packages .table {
-        display: block;
-        width: 100%;
-        font-size: 13px;
+    .package-card-image {
+        height: 190px;
     }
 
-    .packages caption {
-        display: block;
-        padding: 12px 14px;
-        font-size: 13px;
-    }
-
-    .packages thead {
-        display: none;
-    }
-
-    .packages tbody {
-        display: block;
-        padding: 10px;
-    }
-
-    .packages tbody tr {
-        display: block;
-        margin-bottom: 10px;
-        padding: 4px 12px;
-        border: 1px solid rgba(18, 52, 59, 0.1);
-        border-radius: 14px;
-        background-color: #fff;
-    }
-
-    .packages tbody tr:last-child {
-        margin-bottom: 0;
-    }
-
-    .packages tbody th {
-        display: none;
-    }
-
-    .packages tbody td {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 11px 0;
-        text-align: right;
-        white-space: normal;
-    }
-
-    .packages tbody td::before {
-        flex: 0 0 42%;
-        color: var(--color-dark);
-        font-size: 11px;
-        font-weight: 700;
-        text-align: left;
-        content: attr(data-label);
-    }
-
-    .packages tbody td:nth-child(2) {
-        font-size: 14px;
-    }
-
-    .packages tbody td:nth-child(4) {
-        font-size: 15px;
+    .package-card-body {
+        padding: 16px;
     }
 
     .paket-btn {
@@ -1900,9 +1893,8 @@ html { scroll-behavior: smooth; }
     color: var(--color-accent);
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
+    letter-spacing: 0;
+    }
 
 .footer-heading::before {
     width: 18px;
@@ -2321,9 +2313,8 @@ html { scroll-behavior: smooth; }
     font-family: 'Montserrat', sans-serif;
     font-size: 14px;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
+    letter-spacing: 0;
+    }
 
 .booking-sidebar-title {
     margin-bottom: 16px;
@@ -2900,3 +2891,26 @@ html { scroll-behavior: smooth; }
         margin: 8px;
     }
 }
+
+/* Package card: tombol pesan dan susunan kolom */
+.package-card { display: flex; flex-direction: column; }
+.package-card-body { display: flex; flex-direction: column; flex: 1; }
+.package-card-facilities { margin-bottom: 12px; }
+.package-card-facilities > span { font-size: 12px; }
+.package-card-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.2s ease;
+}
+.package-card-button:hover { transform: translateY(-2px); }
+.package-card-button:focus-visible { outline: 3px solid var(--color-dark); outline-offset: 3px; }
