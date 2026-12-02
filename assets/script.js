@@ -82,11 +82,16 @@ const formBooking = document.getElementById("formBooking");
 const bagianInvoice = document.getElementById("bagianInvoice");
 const pesanError = document.getElementById("pesanError");
 const inputNama = document.getElementById("nama");
+const inputTelepon = document.getElementById("telepon");
 const inputPaket = document.getElementById("paket");
 const inputJumlah = document.getElementById("jumlah");
 const inputBerangkat = document.getElementById("berangkat");
 const bookingModalBody = document.querySelector("#bookingModal .modal-body");
 const tombolKembali = document.getElementById("tombolKembali");
+
+inputTelepon.addEventListener("input", () => {
+    inputTelepon.value = inputTelepon.value.replace(/[^0-9]/g, "");
+});
 
 // ---------- Data paket untuk pilihan dan perhitungan booking ----------
 const dataPaket = {
@@ -124,6 +129,7 @@ formBooking.addEventListener("submit", (event) => {
     event.preventDefault();
 
     const nama = inputNama.value.trim();
+    const telepon = inputTelepon.value.trim();
     const paket = inputPaket.value;
     const jumlah = Number(inputJumlah.value);
     const berangkat = inputBerangkat.value;
@@ -134,6 +140,14 @@ formBooking.addEventListener("submit", (event) => {
         daftarError.push("Nama pemesan wajib diisi.");
     } else if (nama.length < 3) {
         daftarError.push("Nama pemesan minimal 3 karakter.");
+    }
+
+    if (telepon === "") {
+        daftarError.push("Nomor telepon wajib diisi.");
+    } else if (!/^[0-9]+$/.test(telepon)) {
+        daftarError.push("Nomor telepon hanya boleh diisi dengan angka.");
+    } else if (telepon.length < 10 || telepon.length > 15) {
+        daftarError.push("Nomor telepon harus terdiri dari 10 sampai 15 angka.");
     }
 
     if (!Object.prototype.hasOwnProperty.call(dataPaket, paket)) {
@@ -162,6 +176,7 @@ formBooking.addEventListener("submit", (event) => {
     pesanError.textContent = "";
     pesanError.classList.add("d-none");
     document.getElementById("outNama").textContent = nama;
+    document.getElementById("outTelepon").textContent = telepon;
     document.getElementById("outPaket").textContent = paket;
     document.getElementById("outBerangkat").textContent = formatTanggal(tglBerangkat);
     document.getElementById("outDurasi").textContent = detail.durasi;

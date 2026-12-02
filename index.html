@@ -620,6 +620,11 @@
                 </div>
 
                 <div class="mb-3">
+                  <label for="telepon" class="form-label">Nomor telepon</label>
+                  <input type="tel" id="telepon" name="telepon" class="form-control" placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" maxlength="15" required>
+                </div>
+
+                <div class="mb-3">
                   <label for="paket" class="form-label">Pilihan paket</label>
                   <select id="paket" name="paket" class="form-select" required>
                     <option value="">-- Pilih paket --</option>
@@ -669,6 +674,10 @@
                   <tr>
                     <td>Jumlah peserta</td>
                     <td class="text-end" id="outPeserta"></td>
+                  </tr>
+                  <tr>
+                    <td>Nomor telepon</td>
+                    <td class="text-end" id="outTelepon"></td>
                   </tr>
                   <tr>
                     <td>Harga per orang</td>
