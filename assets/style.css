@@ -1444,50 +1444,6 @@ html { scroll-behavior: smooth; }
     line-height: 1.5;
 }
 
-/* Tombol */
-.paket-cta {
-    display: flex;
-    justify-content: center;
-    margin-top: 28px;
-}
-
-.paket-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 32px;
-    border-radius: 999px;
-    background-color: var(--color-primary);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    box-shadow: 0 10px 24px rgba(56, 163, 165, 0.35);
-    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.paket-btn i {
-    transition: transform 0.25s ease;
-}
-
-.paket-btn:hover {
-    background-color: var(--color-primary-hover);
-    color: #fff;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px rgba(56, 163, 165, 0.45);
-}
-
-.paket-btn:hover i {
-    transform: translateX(4px);
-}
-
-.paket-btn:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 3px;
-}
-
 /* ---------- Penyesuaian responsif: kartu paket ---------- */
 @media (max-width: 900px) {
     .package-grid {
@@ -1513,11 +1469,6 @@ html { scroll-behavior: smooth; }
 
     .package-card-body {
         padding: 16px;
-    }
-
-    .paket-btn {
-        width: 100%;
-        padding: 13px 20px;
     }
 }
 
@@ -2622,7 +2573,6 @@ html { scroll-behavior: smooth; }
     outline-offset: 3px;
 }
 
-/* Deretan kartu (geser horizontal) */
 .testimoni-track {
     display: flex;
     gap: 22px;
