@@ -209,6 +209,7 @@ const contactSendAgain = document.getElementById("contactSendAgain");
 const contactError = document.getElementById("contactError");
 const contactName = document.getElementById("contact-name");
 const contactEmail = document.getElementById("contact-email");
+const contactPhone = document.getElementById("contact-phone");
 const contactSubject = document.getElementById("contact-subject");
 const contactMessage = document.getElementById("contact-message");
 
@@ -217,6 +218,7 @@ contactForm.addEventListener("submit", (event) => {
 
     const nama = contactName.value.trim();
     const email = contactEmail.value.trim();
+    const telepon = contactPhone.value.trim();
     const subjek = contactSubject.value.trim();
     const pesan = contactMessage.value.trim();
     const daftarError = [];
@@ -229,6 +231,14 @@ contactForm.addEventListener("submit", (event) => {
         daftarError.push("Email wajib diisi.");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         daftarError.push("Masukkan alamat email yang valid.");
+    }
+
+    if (telepon === "") {
+        daftarError.push("Nomor telepon wajib diisi.");
+    } else if (!/^[0-9]+$/.test(telepon)) {
+        daftarError.push("Nomor telepon hanya boleh diisi dengan angka.");
+    } else if (telepon.length < 10 || telepon.length > 15) {
+        daftarError.push("Nomor telepon harus terdiri dari 10 sampai 15 angka.");
     }
 
     if (subjek === "") {
@@ -249,6 +259,7 @@ contactForm.addEventListener("submit", (event) => {
     contactError.classList.add("d-none");
     document.getElementById("contactInvoiceName").textContent = nama;
     document.getElementById("contactInvoiceEmail").textContent = email;
+    document.getElementById("contactInvoicePhone").textContent = telepon;
     document.getElementById("contactInvoiceSubject").textContent = subjek;
     document.getElementById("contactInvoiceMessage").textContent = pesan;
 

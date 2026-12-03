@@ -763,10 +763,15 @@
                   <label for="contact-name">Nama Lengkap</label>
                   <input id="contact-name" name="name" type="text" placeholder="Masukkan nama Anda" autocomplete="name" required>
                 </div>
-                <div class="form-group"> 
+                <div class="form-group">
                   <label for="contact-email">Email</label>
                   <input id="contact-email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required>
                 </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-phone">Nomor Telepon</label>
+                <input id="contact-phone" name="phone" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" maxlength="15" required>
               </div>
 
               <div class="form-group">
@@ -802,6 +807,10 @@
                 <tr>
                   <td>Email</td>
                   <td id="contactInvoiceEmail"></td>
+                </tr>
+                <tr>
+                  <td>Nomor Telepon</td>
+                  <td id="contactInvoicePhone"></td>
                 </tr>
                 <tr>
                   <td>Subjek</td>
