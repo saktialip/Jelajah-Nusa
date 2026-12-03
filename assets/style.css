@@ -419,7 +419,8 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Section Tentang Kami ---------- */
 .about {
-    max-width: 1200px;
+    width: calc(100% - 48px);
+    max-width: 1120px;
     margin: 56px auto;
     padding: 56px 48px;
     display: flex;
@@ -807,7 +808,8 @@ html { scroll-behavior: smooth; }
     }
 
     .about {
-        margin: 24px 12px;
+        width: calc(100% - 24px);
+        margin: 24px auto;
         padding: 28px 18px;
         flex-direction: column;
         align-items: stretch;
@@ -857,7 +859,7 @@ html { scroll-behavior: smooth; }
 /* ---------- Section alasan memilih Jelajah Nusa ---------- */
 .why-choose {
     width: calc(100% - 48px);
-    max-width: 1200px;
+    max-width: 1120px;
     margin: 56px auto;
 }
 
@@ -1040,6 +1042,8 @@ html { scroll-behavior: smooth; }
 }
 
 .destinasi {
+    width: 100%;
+    max-width: 1120px;
     margin: 56px auto 16px;
     padding: 56px 24px 16px;
 }
@@ -1288,13 +1292,14 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Section Paket Wisata dan tabel harga ---------- */
 .packages {
+    max-width: 1168px;
     margin: 56px auto 16px;
     padding: 56px 24px 16px;
 }
 
 /* Header */
 .paket-header {
-    max-width: 1240px;
+    max-width: 1120px;
     margin: 0 auto 34px;
     text-align: left;
 }
@@ -1326,7 +1331,7 @@ html { scroll-behavior: smooth; }
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
-    max-width: 1240px;
+    max-width: 1120px;
     margin: 0 auto;
 }
 
@@ -2498,6 +2503,8 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Section Testimoni ---------- */
 .testimoni {
+    width: calc(100% - 48px);
+    max-width: 1120px;
     margin: 56px auto 0;
     padding: 56px 24px 16px;
 }
@@ -2726,8 +2733,8 @@ html { scroll-behavior: smooth; }
     }
 
     .testimoni {
-        width: 100%;
-        margin: 32px 0 0;
+        width: calc(100% - 24px);
+        margin: 32px auto 0;
         padding: 36px 16px 8px;
     }
 
