@@ -175,11 +175,101 @@ html {
     color: var(--color-accent);
 }
 
-.about-badge,
-.destinasi-badge,
-.paket-badge,
-.contact-badge,
-.why-choose-badge,
+.about-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow:
+        0 8px 20px rgba(246, 185, 59, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.destinasi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow:
+        0 8px 20px rgba(246, 185, 59, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.paket-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow:
+        0 8px 20px rgba(246, 185, 59, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow:
+        0 8px 20px rgba(246, 185, 59, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.why-choose-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-bottom: 18px;
+    padding: 8px 14px 8px 9px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow:
+        0 8px 20px rgba(246, 185, 59, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
 .testimoni-badge {
     display: inline-flex;
     align-items: center;
@@ -199,11 +289,41 @@ html {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.about-badge:hover,
-.destinasi-badge:hover,
-.paket-badge:hover,
-.contact-badge:hover,
-.why-choose-badge:hover,
+.about-badge:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 24px rgba(246, 185, 59, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.destinasi-badge:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 24px rgba(246, 185, 59, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.paket-badge:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 24px rgba(246, 185, 59, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.contact-badge:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 24px rgba(246, 185, 59, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.why-choose-badge:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 24px rgba(246, 185, 59, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
 .testimoni-badge:hover {
     transform: translateY(-2px);
     box-shadow:
@@ -211,7 +331,15 @@ html {
         inset 0 1px 0 rgba(255, 255, 255, 0.78);
 }
 
-.destination-card-badge,
+.destination-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #4f3b12;
+}
+
 .testimoni-pkg {
     display: inline-flex;
     align-items: center;
@@ -225,11 +353,61 @@ html {
     color: var(--color-dark);
 }
 
-.about-badge i,
-.destinasi-badge i,
-.paket-badge i,
-.contact-badge i,
-.why-choose-badge i,
+.about-badge i {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(79, 59, 18, 0.1);
+    color: #4f3b12;
+    font-size: 10px;
+}
+
+.destinasi-badge i {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(79, 59, 18, 0.1);
+    color: #4f3b12;
+    font-size: 10px;
+}
+
+.paket-badge i {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(79, 59, 18, 0.1);
+    color: #4f3b12;
+    font-size: 10px;
+}
+
+.contact-badge i {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(79, 59, 18, 0.1);
+    color: #4f3b12;
+    font-size: 10px;
+}
+
+.why-choose-badge i {
+    display: inline-grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(79, 59, 18, 0.1);
+    color: #4f3b12;
+    font-size: 10px;
+}
+
 .testimoni-badge i {
     display: inline-grid;
     width: 22px;
@@ -1330,12 +1508,16 @@ html {
     line-height: 1.7;
 }
 
+.package-swipe-hint {
+    display: none;
+}
+
 /* Package cards */
 .package-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    max-width: 1120px;
+    gap: 16px;
+    max-width: 1020px;
     margin: 0 auto;
 }
 
@@ -1356,18 +1538,19 @@ html {
 .package-card-image {
     display: block;
     width: 100%;
-    height: 180px;
+    height: 200px;
     object-fit: cover;
+    object-position: center;
 }
 
 .package-card-body {
-    padding: 18px;
+    padding: 14px;
 }
 
 .package-card-title {
     margin: 0 0 6px;
     color: var(--color-dark);
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 800;
     line-height: 1.3;
 }
@@ -1376,7 +1559,7 @@ html {
     display: flex;
     align-items: flex-start;
     gap: 7px;
-    min-height: 38px;
+    min-height: 32px;
     margin: 0;
     color: #647779;
     font-size: 13px;
@@ -1392,9 +1575,9 @@ html {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    margin: 14px 0;
-    padding: 12px 0;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 7px 0;
     border-top: 1px solid rgba(18, 52, 59, 0.1);
     border-bottom: 1px solid rgba(18, 52, 59, 0.1);
 }
@@ -1405,7 +1588,7 @@ html {
     gap: 7px;
     margin: 0;
     color: #43595A;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
 }
@@ -1429,7 +1612,7 @@ html {
 
 .package-card-price strong {
     color: var(--color-primary-hover);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -1438,7 +1621,7 @@ html {
     display: block;
     margin-bottom: 5px;
     color: var(--color-dark);
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 0;
     }
@@ -1446,8 +1629,8 @@ html {
 .package-card-facilities p {
     margin: 0;
     color: #526668;
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
 /* ---------- Penyesuaian responsif: kartu paket ---------- */
@@ -1464,17 +1647,47 @@ html {
         padding: 32px 12px 12px;
     }
 
+    .package-swipe-hint {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 6px;
+        color: #647779;
+        font-size: 12px;
+    }
+
+    .package-swipe-hint i {
+        color: var(--color-primary-hover);
+    }
+
     .package-grid {
-        grid-template-columns: minmax(0, 1fr);
+        display: flex;
         gap: 14px;
+        max-width: none;
+        margin: 0;
+        padding: 6px 4px 22px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .package-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .package-card {
+        flex: 0 0 min(320px, 88%);
+        scroll-snap-align: start;
     }
 
     .package-card-image {
-        height: 190px;
+        height: 170px;
     }
 
     .package-card-body {
-        padding: 16px;
+        padding: 12px;
     }
 }
 
@@ -2851,20 +3064,20 @@ html {
 /* Package card: tombol pesan dan susunan kolom */
 .package-card { display: flex; flex-direction: column; }
 .package-card-body { display: flex; flex-direction: column; flex: 1; }
-.package-card-facilities { margin-bottom: 12px; }
-.package-card-facilities > span { font-size: 12px; }
+.package-card-facilities { margin-bottom: 8px; }
+.package-card-facilities > span { font-size: 13px; }
 .package-card-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     margin-top: auto;
-    padding: 11px 20px;
+    padding: 9px 16px;
     border: 0;
     border-radius: 999px;
     background-color: var(--color-accent);
     color: #4f3b12;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     transition: transform 0.2s ease;
 }

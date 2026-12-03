@@ -88,6 +88,7 @@ const inputJumlah = document.getElementById("jumlah");
 const inputBerangkat = document.getElementById("berangkat");
 const bookingModalBody = document.querySelector("#bookingModal .modal-body");
 const tombolKembali = document.getElementById("tombolKembali");
+const polaNomorTeleponIndonesia = /^(?:08[1-9]\d{7,10}|0[2-7]\d{6,10}|62(?:8[1-9]\d{7,10}|[2-7]\d{6,10}))$/;
 
 inputTelepon.addEventListener("input", () => {
     inputTelepon.value = inputTelepon.value.replace(/[^0-9]/g, "");
@@ -146,8 +147,8 @@ formBooking.addEventListener("submit", (event) => {
         daftarError.push("Nomor telepon wajib diisi.");
     } else if (!/^[0-9]+$/.test(telepon)) {
         daftarError.push("Nomor telepon hanya boleh diisi dengan angka.");
-    } else if (telepon.length < 10 || telepon.length > 15) {
-        daftarError.push("Nomor telepon harus terdiri dari 10 sampai 15 angka.");
+    } else if (!polaNomorTeleponIndonesia.test(telepon)) {
+        daftarError.push("Masukkan nomor telepon Indonesia yang valid (08..., 02-07..., atau 62...).");
     }
 
     if (!Object.prototype.hasOwnProperty.call(dataPaket, paket)) {
@@ -213,6 +214,10 @@ const contactPhone = document.getElementById("contact-phone");
 const contactSubject = document.getElementById("contact-subject");
 const contactMessage = document.getElementById("contact-message");
 
+contactPhone.addEventListener("input", () => {
+    contactPhone.value = contactPhone.value.replace(/[^0-9]/g, "");
+});
+
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -237,8 +242,8 @@ contactForm.addEventListener("submit", (event) => {
         daftarError.push("Nomor telepon wajib diisi.");
     } else if (!/^[0-9]+$/.test(telepon)) {
         daftarError.push("Nomor telepon hanya boleh diisi dengan angka.");
-    } else if (telepon.length < 10 || telepon.length > 15) {
-        daftarError.push("Nomor telepon harus terdiri dari 10 sampai 15 angka.");
+    } else if (!polaNomorTeleponIndonesia.test(telepon)) {
+        daftarError.push("Masukkan nomor telepon Indonesia yang valid (08..., 02-07..., atau 62...).");
     }
 
     if (subjek === "") {
